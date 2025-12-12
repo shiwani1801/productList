@@ -8,21 +8,38 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/categories")
 @AllArgsConstructor
 public class CategoryController {
+//we use AllArgsConstructor here so it will auto generate constructor this is constructor dependency injection
 
-    @Autowired
     private CategoryService categoryService;
-    //getAllCategories
 
-    @PostMapping
-    public ResponseEntity<CategoryDto> CreateCategory(@RequestBody CategoryDto categoryDto){
-        return new ResponseEntity<>( categoryService.createCategory(categoryDto), HttpStatus.CREATED);
+    //getAllCategories
+    @GetMapping
+    public List<CategoryDto> getAllCategories() {
+        return categoryService.getAllCategories();
     }
     //create category
+
+    @PostMapping
+    public ResponseEntity<CategoryDto> CreateCategory(@RequestBody CategoryDto categoryDto) {
+        return new ResponseEntity<>(categoryService.createCategory(categoryDto), HttpStatus.CREATED);
+    }
     //get category by id
+
+    @GetMapping("/{id}")
+    public CategoryDto getCategoryById(@PathVariable Long id) {
+        return categoryService.getCategoryById(id);
+    }
     //delete category
+
+    @DeleteMapping("/{id}")
+    public String deleteCategory(@PathVariable Long id){
+        return categoryService.deleteCategory(id);
+    }
 
 }
