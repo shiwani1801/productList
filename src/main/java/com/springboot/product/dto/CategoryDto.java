@@ -13,5 +13,6 @@ public class CategoryDto {
 
     private  Long id;
     private  String name;
-    private List<ProductDto> products;
+    private List<ProductDto> products;// koi bhi category ho usme all product dekh sakte hai
+
 }

@@ -8,10 +8,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProductDto {
-
+    //dto = me sensetive data hum show n krte hai
     private Long id;
     private String name;
     private String description;
     private Double price;
-private  Long CategoryId;
+    private Long CategoryId;
 }
