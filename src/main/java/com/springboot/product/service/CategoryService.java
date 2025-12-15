@@ -1,6 +1,7 @@
 package com.springboot.product.service;
 
 import com.springboot.product.dto.CategoryDto;
+import com.springboot.product.eception.CategoryAlreadyExistException;
 import com.springboot.product.entity.Category;
 import com.springboot.product.mapper.CategoryMapper;
 import com.springboot.product.repository.CategoryRepository;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService {
@@ -30,6 +32,10 @@ public class CategoryService {
     }
 
     public CategoryDto createCategory(CategoryDto categoryDto) {
+        Optional<Category> optionalCategory=categoryRepository.findByName(categoryDto.getName());//chaeck not to create duplicate
+        if(optionalCategory.isPresent()){
+            throw new CategoryAlreadyExistException("Category"+categoryDto.getName()+" already exist!");
+        }
         Category category = CategoryMapper.toCategoryEntity(categoryDto);// covert dto to entity
         category = categoryRepository.save(category);//because entity data store in database
         return CategoryMapper.toCategoryDTO(category); // back  entity to dto // dto used because we do not want to share sensitive personal data or data save to db
