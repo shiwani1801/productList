@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,6 +39,8 @@ public class CategoryController {
             summary = "Create Category",
             description = "Rest Api to Create Category "
     )
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping
     public ResponseEntity<?> CreateCategory(@RequestBody CategoryDto categoryDto) {
 //manually handle exception using try catch insteed of this we can do it by globle exception
@@ -65,6 +68,8 @@ public class CategoryController {
             summary = "Delete  Category by id",
             description = "Rest Api to delete  Category by productId  "
     )
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/{id}")
     public String deleteCategory(@PathVariable Long id){
         return categoryService.deleteCategory(id);
