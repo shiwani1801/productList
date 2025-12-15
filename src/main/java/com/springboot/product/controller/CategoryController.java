@@ -1,10 +1,12 @@
 package com.springboot.product.controller;
 
 import com.springboot.product.dto.CategoryDto;
+import com.springboot.product.eception.CategoryAlreadyExistException;
 import com.springboot.product.service.CategoryService;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,8 +28,17 @@ public class CategoryController {
     //create category
 
     @PostMapping
-    public ResponseEntity<CategoryDto> CreateCategory(@RequestBody CategoryDto categoryDto) {
-        return new ResponseEntity<>(categoryService.createCategory(categoryDto), HttpStatus.CREATED);
+    public ResponseEntity<?> CreateCategory(@RequestBody CategoryDto categoryDto) {
+//manually handle exception using try catch insteed of this we can do it by globle exception
+        //       try {
+//           CategoryDto savedCategory = categoryService.createCategory(categoryDto);
+//           return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
+//       }catch (CategoryAlreadyExistException ex){
+//           return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+//       }
+        CategoryDto savedCategory = categoryService.createCategory(categoryDto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedCategory);
     }
     //get category by id
 

@@ -1,6 +1,7 @@
 package com.springboot.product.service;
 
 import com.springboot.product.dto.ProductDto;
+import com.springboot.product.eception.CategoryNotFoundException;
 import com.springboot.product.entity.Category;
 import com.springboot.product.entity.Product;
 import com.springboot.product.mapper.ProductMapper;
@@ -23,7 +24,7 @@ public class ProductService {
 
     public ProductDto createProduct(ProductDto productDto) {
         Category category = categoryRepository.findById(productDto.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("Category not found!"));
+                .orElseThrow(() -> new CategoryNotFoundException("Category id"+productDto.getCategoryId()+" not found!"));
 //dto ->entity
         //dto is not save in db we save entity only
 
